@@ -1,0 +1,46 @@
+
+name: Build Parker777 Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Extract Android project
+        run: |
+          unzip -q Parker777CricketMonitor_Android_Project_v0.2.zip -d extracted
+
+      - name: Build APK
+        run: |
+          gradle -p extracted/Parker777CricketMonitor assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: parker777-monitor-debug-apk
+          path: extracted/Parker777CricketMonitor/app/build/outputs/apk/debug/*.apk
+          retention-days: 30
+          if-no-files-found: error
+          
