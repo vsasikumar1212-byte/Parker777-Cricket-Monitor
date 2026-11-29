@@ -31,6 +31,11 @@ jobs:
       - name: Extract Android project
         run: |
           unzip -q Parker777CricketMonitor_Android_Project_v0.2.zip -d extracted
+          
+      - name: Align Java and Kotlin versions
+        run: |
+          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' extracted/Parker777CricketMonitor/app/build.gradle.kts
+          
 
       - name: Build APK
         run: |
